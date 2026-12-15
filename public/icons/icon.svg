@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#ffc93c"/>
+  <g transform="translate(56 70) scale(2)">
+    <path d="M40 60 52 8l40 40z" fill="#e8620c"/><path d="M160 60 148 8l-40 40z" fill="#e8620c"/>
+    <path d="M50 52 56 24l22 22z" fill="#3b2a20"/><path d="M150 52 144 24l-22 22z" fill="#3b2a20"/>
+    <path d="M100 30c48 0 72 34 72 70 0 46-34 82-72 82S28 146 28 100c0-36 24-70 72-70z" fill="#ff7a1a"/>
+    <path d="M100 30c48 0 72 34 72 70 0 10-2 20-5 28-10-40-34-80-67-98z" fill="#e8620c"/>
+    <path d="M40 112c14 4 34 12 60 46 26-34 46-42 60-46-6 40-32 70-60 70s-54-30-60-70z" fill="#fff4e8"/>
+    <ellipse cx="72" cy="98" rx="12" ry="14" fill="#fff"/><ellipse cx="128" cy="98" rx="12" ry="14" fill="#fff"/>
+    <circle cx="75" cy="100" r="7" fill="#1d1f24"/><circle cx="131" cy="100" r="7" fill="#1d1f24"/>
+    <circle cx="78" cy="97" r="2.5" fill="#fff"/><circle cx="134" cy="97" r="2.5" fill="#fff"/>
+    <path d="M92 130h16l-8 9z" fill="#1d1f24"/>
+    <path d="M90 146q10 8 20 0" stroke="#1d1f24" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

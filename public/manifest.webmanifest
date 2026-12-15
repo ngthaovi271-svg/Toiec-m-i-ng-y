@@ -1,0 +1,16 @@
+{
+  "name": "Mỗi Ngày – luyện thi TOEIC",
+  "short_name": "Mỗi Ngày",
+  "description": "600 từ vựng luyện thi TOEIC, ôn tập ngắt quãng và luyện 4 kỹ năng.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffc93c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

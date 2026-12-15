@@ -1,0 +1,3 @@
+# Hàm tự kiểm tra đăng nhập bên trong (cần tắt kiểm tra JWT ở cổng để trình duyệt gửi được yêu cầu CORS OPTIONS)
+[functions.grade]
+verify_jwt = false

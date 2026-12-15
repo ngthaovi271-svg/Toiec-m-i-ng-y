@@ -1,0 +1,16 @@
+{
+  "name": "moingay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mỗi Ngày – ứng dụng luyện thi TOEIC: 600 từ vựng, ôn tập ngắt quãng, 4 kỹ năng.",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}
