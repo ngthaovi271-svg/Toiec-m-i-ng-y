@@ -256,6 +256,8 @@
     if (!key || !cfg.fx || calm()) return;
     cv = document.createElement('canvas');
     cv.id = 'seasonfx'; cv.setAttribute('aria-hidden', 'true');
+    // đặt kiểu ngay trên phần tử để lớp hiệu ứng luôn phủ toàn màn hình, kể cả khi trình duyệt còn giữ CSS cũ
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:15;pointer-events:none;display:block';
     document.body.appendChild(cv);
     ctx = cv.getContext('2d');
     resize();
@@ -265,6 +267,37 @@
     raf = requestAnimationFrame(tick);
   }
   addEventListener('resize', resize);
+
+
+  /* ---------- nền sáng / tối ---------- */
+  const TK = 'moingay-theme';
+  const TI = {
+    auto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="#ffb300"/><g stroke="#ff8f00" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg>',
+    dark: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#ffd54f"/><circle cx="17" cy="5" r="1.2" fill="#ffd54f"/><circle cx="20.5" cy="9" r=".8" fill="#ffd54f"/></svg>',
+  };
+  const TN = { auto: 'Theo máy', light: 'Sáng', dark: 'Tối' };
+  let theme = 'auto';
+  try { theme = localStorage.getItem(TK) || 'auto'; } catch (e) {}
+  const qt = new URLSearchParams(location.search).get('theme'); // xem thử: ?theme=dark
+  if (TI[qt]) theme = qt;
+  function applyTheme() {
+    const r = document.documentElement;
+    if (theme === 'auto') delete r.dataset.theme; else r.dataset.theme = theme;
+    const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1a2130' : '#ffc93c');
+    const b = document.getElementById('themeBtn');
+    if (b) { b.innerHTML = TI[theme]; b.title = b.ariaLabel = 'Nền: ' + TN[theme] + ' (bấm để đổi)'; }
+    document.querySelectorAll('#seasonDlg [data-t]').forEach(x => x.classList.toggle('on', x.dataset.t === theme));
+  }
+  function setTheme(t) { theme = t; try { localStorage.setItem(TK, t); } catch (e) {} applyTheme(); }
+  function buildThemeBtn() {
+    const b = document.createElement('button');
+    b.id = 'themeBtn'; b.className = 'sbtn tbtn'; b.type = 'button';
+    b.onclick = () => { setTheme({ auto: 'light', light: 'dark', dark: 'auto' }[theme]); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); };
+    document.querySelector('.tb').insertBefore(b, document.getElementById('acct'));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+  }
 
   /* ---------- hộp chọn giao diện ---------- */
   function buildPicker() {
@@ -278,16 +311,19 @@
     document.body.appendChild(dlg);
     const render = () => {
       const auto = autoSeason();
-      dlg.innerHTML = `<h2>Giao diện theo mùa</h2>
+      dlg.innerHTML = `<h2>Giao diện</h2>
         <p class="mut">Tự đổi theo ngày lễ và mùa trong năm. Bạn cũng có thể chọn một giao diện yêu thích.</p>
         <div class="sgrid">
           <button data-m="auto" class="${cfg.mode === 'auto' ? 'on' : ''}">${IC[T[auto].icon]}<span>Tự động<small>${T[auto].name}</small></span></button>
           ${Object.keys(T).map(k => `<button data-m="${k}" class="${cfg.mode === k ? 'on' : ''}">${IC[T[k].icon]}<span>${T[k].name}</span></button>`).join('')}
           <button data-m="off" class="${cfg.mode === 'off' ? 'on' : ''}">${IC.blossom.replace('<svg', '<svg style="filter:grayscale(1);opacity:.5"')}<span>Mặc định</span></button>
         </div>
+        <h3 class="sh3">Màu nền</h3>
+        <div class="seg tseg">${['auto', 'light', 'dark'].map(t => `<button data-t="${t}" class="${theme === t ? 'on' : ''}">${TI[t]}${TN[t]}</button>`).join('')}</div>
         <label class="sfx"><input type="checkbox" id="sfxOn" ${cfg.fx ? 'checked' : ''}> Hiệu ứng rơi (tuyết, hoa, lá…)</label>
         <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Xong</button></div>`;
       dlg.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { cfg.mode = b.dataset.m; save(); key = current(); applyRoot(); decorate(); render(); });
+      dlg.querySelectorAll('[data-t]').forEach(b => b.onclick = () => setTheme(b.dataset.t));
       dlg.querySelector('#sfxOn').onchange = e => { cfg.fx = e.target.checked; save(); startFx(); };
       dlg.querySelector('[data-close]').onclick = () => dlg.close();
     };
@@ -296,6 +332,8 @@
 
   /* ---------- khởi động ---------- */
   buildPicker();
+  buildThemeBtn();
+  applyTheme();
   applyRoot();
   window.SEASON = {
     decorate,
