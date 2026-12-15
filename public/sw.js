@@ -1,8 +1,8 @@
 // Service worker: cho phép mở app khi mất mạng. Đổi VERSION mỗi lần phát hành để người dùng nhận bản mới.
 // Đường dẫn tương đối theo vị trí của sw.js, nên chạy được cả ở tên miền gốc lẫn https://ten.github.io/ten-repo/
-const VERSION = 'moingay-2026-12-15b';
+const VERSION = 'moingay-2026-12-15c';
 const BASE = new URL('./', self.location).href;
-const SHELL = ['', 'styles.css', 'app.js', 'words.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon.svg'].map(p => BASE + p);
+const SHELL = ['', 'styles.css', 'app.js', 'words.js', 'season.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon.svg'].map(p => BASE + p);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

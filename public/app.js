@@ -111,7 +111,7 @@ function confetti(){
   if(calm())return;
   const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);
   const x=c.getContext('2d'),dpr=devicePixelRatio||1,Wd=innerWidth,Ht=innerHeight;c.width=Wd*dpr;c.height=Ht*dpr;x.scale(dpr,dpr);
-  const cols=['#ffc93c','#2f7bf6','#e23d3d','#0f9b8a','#f07b00','#d63f78'];
+  const cols=(window.SEASON&&SEASON.colors())||['#ffc93c','#2f7bf6','#e23d3d','#0f9b8a','#f07b00','#d63f78'];
   const ps=Array.from({length:140},(_,i)=>({x:Wd/2+(Math.random()-.5)*80,y:Ht*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length]}));
   const t0=performance.now();
   (function tick(t){
@@ -281,9 +281,10 @@ function route(){
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
   if(REC)stopRec();stopAudio();
   R[cur]();
+  window.SEASON&&SEASON.decorate();
   animIn();
 }
-function softRender(){if(['hoc','so-tu'].includes(cur)||(cur==='on-tap'&&!RV))R[cur]()}
+function softRender(){if(['hoc','so-tu'].includes(cur)||(cur==='on-tap'&&!RV)){R[cur]();window.SEASON&&SEASON.decorate()}}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 V.addEventListener('click',e=>{
   const s=e.target.closest('[data-say]');
@@ -434,6 +435,7 @@ function finish(win){
     :`<h1>Hết tim rồi!</h1><p>Làm lại bài này nhé, lần sau bạn sẽ nhớ từ tốt hơn.</p><div class="res"></div>
       <div class="row" style="justify-content:center"><button class="btn" id="retry">Làm lại</button><button class="btn ghost" id="back">Về lộ trình</button></div>`;
   $('back').onclick=closeLesson;
+  window.SEASON&&SEASON.decorate();
   if(win){confetti();$("endc").querySelectorAll(".res b").forEach(countUp);const f=$("endc").querySelector(".fox");if(f)f.classList.add("cheer")}
   const r=$('retry');if(r)r.onclick=()=>startLesson(ti,li);
 }
